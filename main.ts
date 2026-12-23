@@ -42,6 +42,14 @@ for (const item of bounties) {
   if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) {
     throw new Error(`unclean bounty slug: ${item}`);
   }
+  // Real make.fun slugs stay short and never stack hyphens, so a
+  // longer or double-hyphen slug is a typo, not our GPS sponsor.
+  if (slug.length > 80) {
+    throw new Error(`bounty slug longer than 80 chars: ${slug}`);
+  }
+  if (slug.includes("--")) {
+    throw new Error(`bounty slug has consecutive hyphens: ${slug}`);
+  }
   if (slugs.has(slug)) throw new Error(`bounty listed twice: ${slug}`);
   slugs.add(slug);
 }
